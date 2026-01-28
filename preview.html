@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Project - Anupam Shukla</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f3f4f6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sidebar-link {
+            transition: all 0.3s ease;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: #1e40af;
+            color: white;
+            padding-left: 1.5rem;
+        }
+        /* Print Styles for the Cover Page */
+        @media print {
+            .sidebar, .mobile-nav {
+                display: none !important;
+            }
+            main {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+            .page-section {
+                display: block !important;
+                page-break-after: always;
+            }
+            body {
+                background-color: white;
+            }
+            .shadow-xl {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Mobile Header -->
+    <div class="mobile-nav md:hidden bg-blue-900 text-white p-4 flex justify-between items-center sticky top-0 z-50">
+        <span class="font-bold text-lg">Fatima Sr. Sec. School</span>
+        <button onclick="toggleMenu()" class="text-white focus:outline-none">
+            <i class="fas fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar bg-white w-64 fixed h-full shadow-lg transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 flex flex-col">
+            <div class="p-6 border-b border-gray-200 bg-blue-900 text-white">
+                <div class="flex items-center gap-3 mb-2">
+                    <i class="fas fa-school text-3xl"></i>
+                    <div>
+                        <h2 class="font-bold text-sm uppercase tracking-wider">Fatima Sr. Sec.</h2>
+                        <p class="text-xs opacity-75">Gonda</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 overflow-y-auto py-4">
+                <ul class="space-y-1">
+                    <li><button onclick="showPage('cover')" class="sidebar-link active w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">1. Cover Page</button></li>
+                    <li><button onclick="showPage('intro')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">2. Introduction</button></li>
+                    <li><button onclick="showPage('abstract')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">3. Abstract</button></li>
+                    <li><button onclick="showPage('objectives')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">4. Objectives</button></li>
+                    <li><button onclick="showPage('theory')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">5. Theory & Principles</button></li>
+                    <li><button onclick="showPage('materials')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">6. Materials Required</button></li>
+                    <li><button onclick="showPage('procedure')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">7. Procedure</button></li>
+                    <li><button onclick="showPage('observation')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">8. Observation</button></li>
+                    <li><button onclick="showPage('conclusion')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">9. Conclusion</button></li>
+                    <li><button onclick="showPage('biblio')" class="sidebar-link w-full text-left px-6 py-3 text-sm font-medium text-gray-600 border-l-4 border-transparent hover:border-blue-500">10. Bibliography</button></li>
+                </ul>
+            </nav>
+
+            <div class="p-4 border-t border-gray-200 text-xs text-center text-gray-500">
+                Session 2025-26
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 md:ml-64 p-4 md:p-8 lg:p-12">
+            
+            <!-- PAGE 1: COVER PAGE -->
+            <section id="cover" class="page-section active">
+                <div class="max-w-3xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden border-t-8 border-blue-900">
+                    <div class="p-12 text-center">
+                        <div class="mb-8">
+                            <i class="fas fa-university text-6xl text-blue-900 mb-4"></i>
+                            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 uppercase tracking-wide mb-2">Fatima Senior Secondary School</h1>
+                            <p class="text-xl text-gray-600">Awas Vikas Colony, Gonda</p>
+                        </div>
+
+                        <div class="border-y-2 border-gray-200 py-8 my-8">
+                            <h2 class="text-2xl font-bold text-blue-800 mb-2">SCIENCE PROJECT FILE</h2>
+                            <h3 class="text-xl text-gray-700 italic">Topic: Sustainable Energy Solutions</h3>
+                            <p class="mt-2 text-gray-500">Session: 2025-26</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left mt-12">
+                            <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+                                <h4 class="text-sm font-bold text-blue-900 uppercase mb-4 border-b border-blue-200 pb-2">Submitted By</h4>
+                                <p class="mb-1"><span class="font-bold">Name:</span> Anupam Shukla</p>
+                                <p class="mb-1"><span class="font-bold">Class:</span> 11</p>
+                                <p class="mb-1"><span class="font-bold">Section:</span> A</p>
+                                <p class="mb-1"><span class="font-bold">Roll No:</span> 11</p>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+                                <h4 class="text-sm font-bold text-blue-900 uppercase mb-4 border-b border-blue-200 pb-2">Submitted To</h4>
+                                <p class="mb-1"><span class="font-bold">Teacher:</span> Sandeep Sir</p>
+                                <p class="mb-1"><span class="font-bold">Subject:</span> Web Application</p>
+                                <p class="mb-1"><span class="font-bold">Department:</span> Computer Science</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 2: INTRODUCTION -->
+            <section id="intro" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Introduction</h2>
+                    <div class="prose lg:prose-xl text-gray-700">
+                        <p class="mb-4">
+                            Energy is the driving force of modern civilization. From the electricity that lights our homes to the fuel that powers our vehicles, energy consumption is integral to our daily lives. However, the traditional sources of energy—fossil fuels like coal, oil, and natural gas—are finite and detrimental to the environment.
+                        </p>
+                        <p class="mb-4">
+                            This project explores the concept of <strong>Sustainable Energy</strong>, specifically focusing on Solar Energy efficiency. As the world grapples with climate change and global warming, the shift towards renewable energy sources has become not just an option, but a necessity.
+                        </p>
+                        <div class="my-8 bg-blue-50 p-4 rounded-l-4 border-l-4 border-blue-600 italic">
+                            "The sun provides more energy in an hour than the entire world consumes in a year."
+                        </div>
+                        <p>
+                            In this project, we will analyze the viability of solar power as a primary energy source for residential areas in Gonda, examining cost, efficiency, and environmental impact.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: ABSTRACT -->
+            <section id="abstract" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Abstract</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        This study investigates the efficiency of photovoltaic (PV) solar cells under varying environmental conditions typical to the Uttar Pradesh region. The project aims to demonstrate how solar energy can be harnessed effectively to reduce dependency on the main grid.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        By constructing a miniature solar tracking system, we observed a <strong>15-20% increase in energy output</strong> compared to static solar panels. This report details the construction, methodology, and data analysis of the experiment, concluding that active solar tracking is a cost-effective modification for small-scale solar setups.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PAGE 4: OBJECTIVES -->
+            <section id="objectives" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Objectives</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-lg text-gray-700">To understand the basic working principle of Photovoltaic Cells.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-lg text-gray-700">To compare the efficiency of static solar panels versus solar panels with single-axis tracking.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-lg text-gray-700">To analyze the cost-benefit ratio of implementing solar energy in a typical household in Gonda.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-lg text-gray-700">To raise awareness about clean energy and carbon footprint reduction.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PAGE 5: THEORY -->
+            <section id="theory" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Theory & Principles</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">The Photovoltaic Effect</h3>
+                            <p class="text-gray-700 mb-4">
+                                The photovoltaic effect is the generation of voltage and electric current in a material upon exposure to light. It is a physical and chemical phenomenon.
+                            </p>
+                            <p class="text-gray-700">
+                                When sunlight hits the solar cell, photons knock electrons free from atoms, generating a flow of electricity. This is the fundamental principle behind all solar energy generation.
+                            </p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-sun text-yellow-500 text-6xl mb-4"></i>
+                                <i class="fas fa-arrow-down text-gray-400 text-2xl block mb-2"></i>
+                                <div class="w-32 h-20 bg-blue-600 mx-auto rounded flex items-center justify-center text-white font-bold">
+                                    PV Cell
+                                </div>
+                                <i class="fas fa-bolt text-yellow-400 text-4xl mt-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 6: MATERIALS -->
+            <section id="materials" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Materials Required</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-solar-panel text-blue-500 text-3xl mb-3"></i>
+                            <h3 class="font-bold">Solar Panel</h3>
+                            <p class="text-sm text-gray-600">6V Mini Photovoltaic Panel</p>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-microchip text-green-500 text-3xl mb-3"></i>
+                            <h3 class="font-bold">Arduino Uno</h3>
+                            <p class="text-sm text-gray-600">Microcontroller for tracking</p>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-robot text-purple-500 text-3xl mb-3"></i>
+                            <h3 class="font-bold">Servo Motor</h3>
+                            <p class="text-sm text-gray-600">SG90 for rotation</p>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-eye text-red-500 text-3xl mb-3"></i>
+                            <h3 class="font-bold">LDR Sensors</h3>
+                            <p class="text-sm text-gray-600">Light Dependent Resistors (x2)</p>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-car-battery text-yellow-600 text-3xl mb-3"></i>
+                            <h3 class="font-bold">Multimeter</h3>
+                            <p class="text-sm text-gray-600">To measure voltage/current</p>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-tools text-gray-500 text-3xl mb-3"></i>
+                            <h3 class="font-bold">Connecting Wires</h3>
+                            <p class="text-sm text-gray-600">Jumper cables & Breadboard</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 7: PROCEDURE -->
+            <section id="procedure" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Procedure</h2>
+                    <ol class="relative border-l border-gray-200">
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-blue-800 font-bold">1</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-gray-900">Circuit Assembly</h3>
+                            <p class="mb-4 text-base font-normal text-gray-500">Connect the LDRs to the analog pins of the Arduino. Connect the Servo motor to a PWM digital pin.</p>
+                        </li>
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-blue-800 font-bold">2</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-gray-900">Coding</h3>
+                            <p class="text-base font-normal text-gray-500">Write a C++ program for the Arduino that compares the resistance values of the two LDRs. If one LDR receives more light, the servo rotates the panel towards it.</p>
+                        </li>
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-blue-800 font-bold">3</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-gray-900">Mounting</h3>
+                            <p class="text-base font-normal text-gray-500">Mount the solar panel on the servo motor arm. Place the LDRs on the east and west sides of the panel.</p>
+                        </li>
+                        <li class="ml-6">
+                            <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -left-4 ring-8 ring-white">
+                                <span class="text-blue-800 font-bold">4</span>
+                            </span>
+                            <h3 class="mb-1 text-lg font-semibold text-gray-900">Testing</h3>
+                            <p class="text-base font-normal text-gray-500">Place the setup in sunlight. Measure the voltage output every hour from 8:00 AM to 5:00 PM.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- PAGE 8: OBSERVATION -->
+            <section id="observation" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Observation Data</h2>
+                    <p class="mb-4 text-gray-600">The following table records the voltage output (in Volts) for both the Static Panel and the Tracking Panel over a single day.</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Time</th>
+                                    <th scope="col" class="px-6 py-3">Static Panel (V)</th>
+                                    <th scope="col" class="px-6 py-3">Tracking Panel (V)</th>
+                                    <th scope="col" class="px-6 py-3">Difference (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4 font-medium text-gray-900">08:00 AM</td>
+                                    <td class="px-6 py-4">2.5</td>
+                                    <td class="px-6 py-4">3.8</td>
+                                    <td class="px-6 py-4 text-green-600">+52%</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b">
+                                    <td class="px-6 py-4 font-medium text-gray-900">10:00 AM</td>
+                                    <td class="px-6 py-4">4.2</td>
+                                    <td class="px-6 py-4">5.1</td>
+                                    <td class="px-6 py-4 text-green-600">+21%</td>
+                                </tr>
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4 font-medium text-gray-900">12:00 PM</td>
+                                    <td class="px-6 py-4">5.8</td>
+                                    <td class="px-6 py-4">5.9</td>
+                                    <td class="px-6 py-4 text-green-600">+1.7%</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b">
+                                    <td class="px-6 py-4 font-medium text-gray-900">02:00 PM</td>
+                                    <td class="px-6 py-4">4.5</td>
+                                    <td class="px-6 py-4">5.2</td>
+                                    <td class="px-6 py-4 text-green-600">+15%</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="px-6 py-4 font-medium text-gray-900">04:00 PM</td>
+                                    <td class="px-6 py-4">2.8</td>
+                                    <td class="px-6 py-4">4.1</td>
+                                    <td class="px-6 py-4 text-green-600">+46%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-800">
+                        <strong>Note:</strong> At 12:00 PM, the sun is directly overhead, so the difference is minimal. The tracking system provides the most benefit during morning and evening hours.
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 9: CONCLUSION -->
+            <section id="conclusion" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Conclusion</h2>
+                    <p class="text-lg text-gray-700 mb-6">
+                        Based on the experimental data collected during this project, we can conclude that:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-3 text-gray-700 mb-6">
+                        <li><strong>Efficiency Gain:</strong> The solar tracking system significantly improves energy collection efficiency, particularly during the early morning and late afternoon hours when the sun's angle is low.</li>
+                        <li><strong>Viability:</strong> While the initial setup cost is slightly higher due to the motor and sensors, the long-term energy yield justifies the investment.</li>
+                        <li><strong>Sustainability:</strong> Implementing such systems in schools and homes in Gonda could reduce the load on the municipal power grid and lower carbon emissions.</li>
+                    </ul>
+                    <p class="text-lg text-gray-700">
+                        This project successfully demonstrates that smart technology integration with renewable energy sources is the path forward for a sustainable future.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PAGE 10: BIBLIOGRAPHY -->
+            <section id="biblio" class="page-section">
+                <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6 border-b pb-4">Bibliography</h2>
+                    <p class="mb-4 text-gray-600">The following sources were referenced during the research and creation of this project:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 border rounded hover:bg-gray-50">
+                            <h4 class="font-bold">Books</h4>
+                            <p class="text-sm text-gray-600">1. <em>"Solar Energy Engineering"</em> by Soteris Kalogirou.</p>
+                            <p class="text-sm text-gray-600">2. <em>"Physics Textbook for Class 11"</em>, NCERT.</p>
+                        </div>
+                        <div class="p-4 border rounded hover:bg-gray-50">
+                            <h4 class="font-bold">Websites</h4>
+                            <p class="text-sm text-gray-600">1. <a href="#" class="text-blue-600 hover:underline">www.wikipedia.org/wiki/Solar_tracker</a></p>
+                            <p class="text-sm text-gray-600">2. <a href="#" class="text-blue-600 hover:underline">www.arduino.cc</a> (For coding logic)</p>
+                            <p class="text-sm text-gray-600">3. <a href="#" class="text-blue-600 hover:underline">www.energy.gov/eere/solar</a></p>
+                        </div>
+                        <div class="p-4 border rounded hover:bg-gray-50">
+                            <h4 class="font-bold">Acknowledgments</h4>
+                            <p class="text-sm text-gray-600">Special thanks to <strong>Sandeep Sir</strong> for his guidance and support throughout this project.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <p class="text-gray-400 text-sm">End of Project File</p>
+                        <p class="text-gray-400 text-xs">© 2025 Anupam Shukla</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(pageId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Update sidebar active state
+            const links = document.querySelectorAll('.sidebar-link');
+            links.forEach(link => {
+                link.classList.remove('active');
+                // Simple check to highlight the button that called this function
+                if(link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 768) {
+                sidebar.classList.add('-translate-x-full');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+    </script>
+</body>
+</html>
